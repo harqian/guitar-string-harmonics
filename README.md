@@ -18,6 +18,8 @@ d/L is the pluck position along the string, n the harmonic number. 453 plucks, 3
 | `build_tables.py`, `build_sheets.py`, `build_big.py` | tables and Google Sheets (needs `GOG_ACCOUNT`) |
 | `sanity/` | one-off checks (fret scaling, body response fit, peak-envelope fit, example plots) |
 | `figures/` | figures and the per-pluck model fits as json |
+| [release `per-pluck-pdfs-v1`](https://github.com/harqian/guitar-string-harmonics/releases/tag/per-pluck-pdfs-v1) | the six per-set pdfs (spectrogram, harmonics 1-8 over 8 s, attack zoom for every pluck) |
+| `commit_and_push.sh` | commit and push this folder |
 
 ## how a pluck is found
 
