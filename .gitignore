@@ -1,0 +1,15 @@
+raw/
+out*/
+*.log
+__pycache__/
+.venv/
+slides/
+truth/
+prior_claude_*.txt
+*.cpp
+sheet_meta.json
+sheet_links.json
+survey.json
+survey.py
+download.sh
+pdfs/
