@@ -90,6 +90,7 @@ def draw(axes, record, signal, rate, is_noisy, pluck_row, saved_at):
              f"  |  measured f0 {harmonic_hz[0]:.2f} Hz    theoretical f0 {theoretical_hz:.2f} Hz ({cents:+.0f} cents)    onset {onset:.2f} s"
              f"  |  collected: {collection_batch(saved_at)}")
     axes[0].set_title(title + ("   NOISY" if is_noisy else ""), loc="left", fontsize=11, color="#c00000" if is_noisy else "black", fontweight="bold")
+    axes[0].title.set_in_layout(False)
 
 
 def process(project_path, pluck_table, saved_times, set_folder):
@@ -108,7 +109,7 @@ def process(project_path, pluck_table, saved_times, set_folder):
     with PdfPages(pdf_path) as pdf:
         for page_start in range(0, len(usable), PER_PAGE):
             batch = usable[page_start: page_start + PER_PAGE]
-            fig, axes = plt.subplots(PER_PAGE, 3, figsize=(22, 4.8 * PER_PAGE), gridspec_kw=dict(width_ratios=[1.2, 1.2, 1.0])) 
+            fig, axes = plt.subplots(PER_PAGE, 3, figsize=(22, 4.8 * PER_PAGE), gridspec_kw=dict(width_ratios=[1.2, 1.2, 1.0], left=0.036, right=0.993, top=0.962, bottom=0.042, wspace=0.16, hspace=0.42)) 
             for row in range(PER_PAGE):
                 if row >= len(batch):
                     for a in axes[row]: a.axis("off")
@@ -116,7 +117,6 @@ def process(project_path, pluck_table, saved_times, set_folder):
                 record = batch[row]; rate, signal = signals[record["track"]]
                 noisy = bool(record.get("bursts") or record.get("other_events_in_window"))
                 draw(axes[row], record, signal, rate, noisy, pluck_table[(record["project_file"], record["track"], record["pluck"])], saved_at)
-            fig.tight_layout()
             group_of = lambda record: (record["project"], record["track"])
             def draw_group_line(line_y): fig.add_artist(plt.Line2D([0.005, 0.995], [line_y, line_y], transform=fig.transFigure, color="black", lw=3))
             for row in range(1, len(batch)):
