@@ -64,8 +64,6 @@ def draw(axes, record, signal, rate, is_noisy, pluck_row, saved_at):
     reference_peak = None
     ax = axes[0]
     mesh = ax.pcolormesh(spec_t, spec_f[mask], spec_db[mask], vmin=SPECTROGRAM_FLOOR_DB, vmax=SPECTROGRAM_CEILING_DB, cmap="magma", shading="auto", rasterized=True)
-    colorbar_axes = ax.inset_axes([1.045, 0.0, 0.014, 1.0])
-    colorbar = plt.colorbar(mesh, cax=colorbar_axes); colorbar.set_label("dBFS", fontsize=8); colorbar.ax.tick_params(labelsize=8)
     for n, hz in enumerate(harmonic_hz[:HARMONIC_COUNT], 1):
         ax.text(spec_t[-1] + 0.05, hz, str(n), color=COLORS[n - 1], fontsize=8, fontweight="bold", va="center", clip_on=False)
     ax.set_ylabel("Hz"); ax.set_xlim(-0.3, 8); ax.set_xlabel("s after onset")
@@ -110,7 +108,7 @@ def process(project_path, pluck_table, saved_times, set_folder):
     with PdfPages(pdf_path) as pdf:
         for page_start in range(0, len(usable), PER_PAGE):
             batch = usable[page_start: page_start + PER_PAGE]
-            fig, axes = plt.subplots(PER_PAGE, 3, figsize=(22, 4.8 * PER_PAGE), gridspec_kw=dict(width_ratios=[1.2, 1.2, 1.0], left=0.04, right=0.992, top=0.955, bottom=0.045, hspace=0.5, wspace=0.36))
+            fig, axes = plt.subplots(PER_PAGE, 3, figsize=(22, 4.8 * PER_PAGE), gridspec_kw=dict(width_ratios=[1.2, 1.2, 1.0], left=0.04, right=0.992, top=0.955, bottom=0.045, hspace=0.5, wspace=0.28))
             for row in range(PER_PAGE):
                 if row >= len(batch):
                     for a in axes[row]: a.axis("off")
