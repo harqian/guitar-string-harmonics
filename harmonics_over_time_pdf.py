@@ -108,7 +108,7 @@ def process(project_path, pluck_table, saved_times, set_folder):
     with PdfPages(pdf_path) as pdf:
         for page_start in range(0, len(usable), PER_PAGE):
             batch = usable[page_start: page_start + PER_PAGE]
-            fig, axes = plt.subplots(PER_PAGE, 3, figsize=(22, 4.8 * PER_PAGE), gridspec_kw=dict(width_ratios=[1.2, 1.2, 1.0], left=0.04, right=0.992, top=0.955, bottom=0.045, hspace=0.5, wspace=0.28))
+            fig, axes = plt.subplots(PER_PAGE, 3, figsize=(22, 4.8 * PER_PAGE), gridspec_kw=dict(width_ratios=[1.2, 1.2, 1.0])) 
             for row in range(PER_PAGE):
                 if row >= len(batch):
                     for a in axes[row]: a.axis("off")
@@ -116,6 +116,7 @@ def process(project_path, pluck_table, saved_times, set_folder):
                 record = batch[row]; rate, signal = signals[record["track"]]
                 noisy = bool(record.get("bursts") or record.get("other_events_in_window"))
                 draw(axes[row], record, signal, rate, noisy, pluck_table[(record["project_file"], record["track"], record["pluck"])], saved_at)
+            fig.tight_layout()
             group_of = lambda record: (record["project"], record["track"])
             def draw_group_line(line_y): fig.add_artist(plt.Line2D([0.005, 0.995], [line_y, line_y], transform=fig.transFigure, color="black", lw=3))
             for row in range(1, len(batch)):
